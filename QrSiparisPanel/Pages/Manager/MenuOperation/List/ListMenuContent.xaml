@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Manager.MenuOperation.List.ListMenuContent"
+             BackgroundColor="#F5F6FA">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Kategori Seçimi (Şık Picker) -->
+        <Frame Grid.Row="0"
+               Margin="15,15,15,5"
+               CornerRadius="25"
+               HasShadow="True"
+               BackgroundColor="White"
+               Padding="10,0">
+            <Picker x:Name="CategoryPicker"
+                    Title="Kategori Seçiniz"
+                    ItemsSource="{Binding Categories}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedIndexChanged="OnCategorySelected"
+                    FontSize="14"
+                    TextColor="#333"
+                    TitleColor="#999"
+                    HeightRequest="45"
+                    BackgroundColor="Transparent" />
+        </Frame>
+
+        <!-- Arama Kutusu -->
+        <Frame Grid.Row="1"
+               Margin="15,0,15,5"
+               CornerRadius="25"
+               HasShadow="True"
+               BackgroundColor="White"
+               Padding="0">
+            <Grid ColumnSpacing="8" Padding="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Source="search_icon.png"
+                       WidthRequest="20"
+                       HeightRequest="20"
+                       VerticalOptions="Center"
+                       Opacity="0.5"/>
+
+                <SearchBar Grid.Column="1"
+                           Placeholder="Menü adına göre ara"
+                           TextChanged="OnSearchTextChanged"
+                           Keyboard="Text"
+                           FontSize="14"
+                           BackgroundColor="Transparent"
+                           TextColor="#333"
+                           PlaceholderColor="#999"
+                           HeightRequest="40"/>
+            </Grid>
+        </Frame>
+
+        <!-- Menü Listesi -->
+        <ScrollView Grid.Row="2" Padding="15,0">
+            <CollectionView ItemsSource="{Binding FilteredMenues}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White"
+                               CornerRadius="18"
+                               HasShadow="True"
+                               Margin="0,0,0,12"
+                               Padding="12">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEditMenuClicked" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnSpacing="15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Menü Foto -->
+                                <Border Stroke="#ddd"
+                                        StrokeThickness="1"
+                                        WidthRequest="80"
+                                        HeightRequest="80"
+                                        StrokeShape="RoundRectangle 16"
+                                        VerticalOptions="Center">
+                                    <Image Source="{Binding ImgUrl}"
+                                           Aspect="AspectFill"
+                                           WidthRequest="70"
+                                           HeightRequest="70"
+                                           VerticalOptions="Center"
+                                           HorizontalOptions="Center"/>
+                                </Border>
+
+                                <!-- Bilgiler -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center"
+                                                     Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#222" />
+                                    <Label Text="{Binding Price, StringFormat='{0:C}'}"
+                                           FontSize="14"
+                                           TextColor="#666"/>
+                                    <Label Text="Menüyü düzenlemek için dokunun"
+                                           FontSize="12"
+                                           TextColor="#999"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <!-- Yeni Menü Butonu (Gradient) -->
+        <Frame Grid.Row="3"
+               Margin="15,10,15,15"
+               Padding="0"
+               CornerRadius="25"
+               HasShadow="True">
+            <Frame.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#007BFF" Offset="0.0" />
+                    <GradientStop Color="#00C6FF" Offset="1.0" />
+                </LinearGradientBrush>
+            </Frame.Background>
+            <Button Text="+ Yeni Menü Ekle"
+                    Clicked="OnAddMenuClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"/>
+        </Frame>
+
+    </Grid>
+</ContentView>

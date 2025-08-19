@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Shared.EditProfile.EditProfileContent"
+             BackgroundColor="#F5F6FA">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="24"
+          RowSpacing="20">
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Kullanıcı Adı -->
+                <Label Text="Kullanıcı Adı"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="#333"/>
+                <Frame CornerRadius="16"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       Padding="10">
+                    <Entry x:Name="UserNameEntry"
+                           MaxLength="50"
+                           Placeholder="Kullanıcı adı girin"
+                           BackgroundColor="Transparent"
+                           TextColor="#222"/>
+                </Frame>
+
+                <!-- Şifre -->
+                <Label Text="Şifre"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="#333"/>
+                <Frame CornerRadius="16"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       Padding="10">
+                    <Entry x:Name="PasswordEntry"
+                           MaxLength="6"
+                           Keyboard="Numeric"
+                           Placeholder="Şifre"
+                           BackgroundColor="Transparent"
+                           TextColor="#222"/>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Güncelle Butonu -->
+        <Button Grid.Row="2"
+                Text="✅ Güncelle"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                HeightRequest="50"
+                Clicked="OnUpdateClicked">
+            <Button.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#00B09B" Offset="0.0" />
+                    <GradientStop Color="#96C93D" Offset="1.0" />
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+
+    </Grid>
+</ContentView>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Manager.TableOperation.Create.CreateTableContent"
+             BackgroundColor="#F5F6FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!-- Alt Başlık -->
+            <Label Text="Masa numarasını belirleyin"
+                   FontSize="14"
+                   TextColor="#666"
+                   HorizontalOptions="Center" />
+
+            <!-- Sayısal giriş + / - -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+
+                <!-- Azalt Butonu -->
+                <Button Text="−"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        FontSize="24"
+                        CornerRadius="25"
+                        TextColor="White"
+                        Clicked="OnDecreaseClicked">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#FF4B2B" Offset="0.0" />
+                            <GradientStop Color="#FF416C" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <!-- Sayı Girişi -->
+                <Frame Padding="0"
+                       CornerRadius="16"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       WidthRequest="100"
+                       HeightRequest="50"
+                       VerticalOptions="Center">
+                    <Entry x:Name="NameEntry"
+                           Keyboard="Numeric"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
+                           FontSize="20"
+                           Text="1"
+                           BackgroundColor="Transparent"
+                           TextColor="#222" />
+                </Frame>
+
+                <!-- Artır Butonu -->
+                <Button Text="+"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        FontSize="24"
+                        CornerRadius="25"
+                        TextColor="White"
+                        Clicked="OnIncreaseClicked">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#00B09B" Offset="0.0" />
+                            <GradientStop Color="#96C93D" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+            </HorizontalStackLayout>
+
+            <!-- Kaydet Butonu -->
+            <Button Text="💾 Masayı Kaydet"
+                    Clicked="OnSaveTitleClicked"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#007BFF" Offset="0.0" />
+                        <GradientStop Color="#00C6FF" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

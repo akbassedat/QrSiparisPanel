@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Admin.UserOperation.EditUserContent">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24" RowSpacing="10">
+
+        <!-- 1. Üst Sabit Sil Butonu -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ImageButton Grid.Column="1"
+                         Source="trash.png"
+                         HeightRequest="36"
+                         WidthRequest="36"
+                         BackgroundColor="#ffe0e0"
+                         CornerRadius="18"
+                         Padding="4"
+                         HorizontalOptions="End"
+                         VerticalOptions="Center"
+                         Clicked="OnDeleteUserClicked"/>
+        </Grid>
+
+        <!-- 2. Ortada Kaydırılabilir Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="Üvan" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Picker x:Name="TitlePicker"
+                            Title="Bir ünvan seçin"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedIndexChanged="SelectTitle"
+                            FontSize="14"
+                            TextColor="#222"/>
+                </Frame>
+
+                <Label Text="Rol" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Picker x:Name="RolePicker"
+                            Title="Bir rol seçiniz"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedIndexChanged="SelectRole"
+                            FontSize="14"
+                            TextColor="#222"/>
+                </Frame>
+
+                <Label Text="İsim" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="NameEntry"
+                           MaxLength="50"
+                           Placeholder="İsim girin"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="Soy İsim" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="SurNameEntry"
+                           MaxLength="50"
+                           Placeholder="Soyisim girin"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="Telefon Numarası" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="TelephoneEntry" 
+                           Placeholder="Telefon numarası girin"
+                           Keyboard="Telephone" MaxLength="11"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="E-Mail Adresi" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="EmailAddressEntry"
+                           Placeholder="E-Mail adresi girin"
+                           Keyboard="Email"
+                           MaxLength="50"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="Kullanıcı Adı" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="UserNameEntry"
+                           MaxLength="50"
+                           Placeholder="Kullanıcı adı girin"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="Şifre" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Frame BackgroundColor="White" CornerRadius="12" HasShadow="True" Padding="10">
+                    <Entry x:Name="PasswordEntry"
+                           MaxLength="6"
+                           Keyboard="Numeric"
+                           Placeholder="Şifre"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <Label Text="Profil Resmi" FontAttributes="Bold" FontSize="16" TextColor="#333"/>
+                <Grid WidthRequest="120" HeightRequest="120" HorizontalOptions="Start">
+                    <Frame CornerRadius="16"
+                           Padding="0"
+                           HasShadow="True"
+                           WidthRequest="120"
+                           HeightRequest="120"
+                           BackgroundColor="#e0e0e0">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelectProfileImageClicked" />
+                        </Frame.GestureRecognizers>
+                        <Image x:Name="ProfileImagePreview"
+                               Aspect="AspectFill"
+                               WidthRequest="120"
+                               HeightRequest="120" />
+                    </Frame>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 3. Altta Sabit Güncelle Butonu -->
+        <Button Grid.Row="2"
+                Text="Güncelle"
+                Clicked="OnUpdateClicked"
+                BackgroundColor="#28A745"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="50" />
+    </Grid>
+</ContentView>

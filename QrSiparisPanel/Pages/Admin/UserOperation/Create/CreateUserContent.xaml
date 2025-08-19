@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Admin.UserOperation.CreateUserContent">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Picker Alanları -->
+            <Label Text="İşletme" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Picker x:Name="CompanyPicker"
+                        Title="Bir işletme seçiniz..."
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedIndexChanged="SelectCompany"
+                        FontSize="14"
+                        TextColor="#222"/>
+            </Frame>
+
+            <Label Text="Ünvan" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Picker x:Name="TitlePicker"
+                        Title="Bir ünvan seçiniz..."
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedIndexChanged="SelectTitle"
+                        FontSize="14"
+                        TextColor="#222"/>
+            </Frame>
+
+            <Label Text="Rol" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Picker x:Name="RolePicker"
+                        Title="Bir rol seçiniz..."
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedIndexChanged="SelectRole"
+                        FontSize="14"
+                        TextColor="#222"/>
+            </Frame>
+
+            <!-- Diğer Form Alanları -->
+            <Label Text="TC Kimlik No" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="IdentificationNumberEntry"
+                       Placeholder="TC kimlik numarası giriniz..."
+                       Keyboard="Numeric"
+                       MaxLength="11"
+                       TextChanged="TcEntry_TextChanged"
+                       BackgroundColor="Transparent" />
+            </Frame>
+
+
+            <Label Text="Ad" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="NameEntry" MaxLength="50" Placeholder="Ad giriniz..." BackgroundColor="Transparent"/>
+            </Frame>
+
+            <Label Text="Soyad" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="SurNameEntry" MaxLength="50" Placeholder="Soyad giriniz..." BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Doğum Tarihi -->
+            <Label Text="Doğum Tarihi" StyleClass="formLabel" />
+            <Frame StyleClass="formFrame" HasShadow="False" BorderColor="#ccc" CornerRadius="10">
+                <DatePicker x:Name="BirthDatePicker"
+                    Format="dd.MM.yyyy"
+                    BackgroundColor="Transparent"
+                    TextColor="Black" />
+            </Frame>
+            
+            <Label Text="Cinsiyet" StyleClass="formLabel" />
+            <Frame StyleClass="formFrame" HasShadow="False" BorderColor="#ccc" CornerRadius="10">
+                <Picker x:Name="GenderPicker"
+                BackgroundColor="Transparent"
+                Title="Cinsiyet Seçiniz"
+                TextColor="Black">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Erkek</x:String>
+                            <x:String>Kadın</x:String>
+                            <x:String>Diğer</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </Frame>
+            <Label Text="Telefon Numarası" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="TelephoneEntry" Placeholder="Telefon numarası giriniz..." 
+                       Keyboard="Telephone" MaxLength="11" BackgroundColor="Transparent"/>
+            </Frame>
+
+            <Label Text="E-Mail" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="EmailAddressEntry" Placeholder="E-Mail adresi giriniz..." 
+                       Keyboard="Email" MaxLength="50" BackgroundColor="Transparent"/>
+            </Frame>
+
+            <Label Text="Kullanıcı Adı" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="UserNameEntry" MaxLength="50" Placeholder="Kullanıcı adı giriniz..." BackgroundColor="Transparent"/>
+            </Frame>
+
+            <Label Text="Şifre" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Şifre giriniz..."
+                       MaxLength="6"
+                       IsPassword="True"
+                       Keyboard="Numeric"
+                       BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Profil Foto -->
+            <Label Text="Logo Dosyası" StyleClass="formLabel"/>
+            <Frame CornerRadius="12" HasShadow="False" BackgroundColor="White" Padding="10">
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="Dosya Seç"
+                            Clicked="OnSelectProfileImageClicked"
+                            BackgroundColor="#007BFF"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Padding="10,6" />
+                    <Label x:Name="ProfileFileNameLabel"
+                           VerticalOptions="Center"
+                           TextColor="Gray"
+                           FontAttributes="Italic"
+                           LineBreakMode="TailTruncation" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Kaydet Butonu -->
+            <Button Text="Kullanıcıyı Kaydet"
+                    Clicked="OnSaveUserClicked"
+                    BackgroundColor="#28A745"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    Padding="14"
+                    HeightRequest="50" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

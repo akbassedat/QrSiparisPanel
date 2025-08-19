@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Manager.CategoryOperation.List.ListCategoryContent"
+             BackgroundColor="#F5F6FA"
+             Loaded="ContentLoadedCategories">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Arama kutusu -->
+        <Frame Grid.Row="0"
+               Margin="15,20,15,5"
+               Padding="0"
+               CornerRadius="25"
+               HasShadow="True"
+               BackgroundColor="White"
+               BorderColor="#E0E0E0">
+            <Grid ColumnSpacing="8" Padding="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Source="search_icon.png"
+                       WidthRequest="20"
+                       HeightRequest="20"
+                       VerticalOptions="Center"
+                       Opacity="0.5"/>
+
+                <SearchBar Grid.Column="1"
+                           x:Name="RoleSearchBar"
+                           Placeholder="Kategori ara..."
+                           TextChanged="OnSearchTextChanged"
+                           Keyboard="Text"
+                           FontSize="14"
+                           BackgroundColor="Transparent"
+                           TextColor="#333"
+                           PlaceholderColor="#999"
+                           HeightRequest="40"/>
+            </Grid>
+        </Frame>
+
+        <!-- Yeni Kategori Butonu (Gradient) -->
+        <Frame Grid.Row="1"
+               Margin="15,0,15,10"
+               Padding="0"
+               CornerRadius="25"
+               HasShadow="True">
+            <Frame.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#007BFF" Offset="0.0" />
+                    <GradientStop Color="#00C6FF" Offset="1.0" />
+                </LinearGradientBrush>
+            </Frame.Background>
+            <Button Text="+ Yeni Kategori Ekle"
+                    Clicked="OnAddCategoryClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"/>
+        </Frame>
+
+        <!-- Kategori Listesi -->
+        <CollectionView Grid.Row="2"
+                        x:Name="RoleListView"
+                        ItemsSource="{Binding FilteredCategories}"
+                        SelectionMode="None"
+                        Margin="10,0"
+                        VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,6"
+                           Padding="12"
+                           CornerRadius="16"
+                           BackgroundColor="White"
+                           HasShadow="True"
+                           BorderColor="#E0E0E0">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEditCategoryClicked" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid ColumnSpacing="12" VerticalOptions="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Kategori İkonu -->
+                            <Frame WidthRequest="44"
+                                   HeightRequest="44"
+                                   CornerRadius="22"
+                                   BackgroundColor="#EAF4FF"
+                                   Padding="0"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Start">
+                                <Label Text="📋"
+                                       FontSize="20"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"/>
+                            </Frame>
+
+                            <!-- Kategori Adı -->
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Name}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#222" />
+                                <Label Text="Kategori düzenlemek için dokunun"
+                                       FontSize="12"
+                                       TextColor="#999"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <StackLayout Padding="20"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+                    <Label Text="Herhangi bir kategori bulunamadı."
+                           FontSize="14"
+                           TextColor="#777" />
+                </StackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+    </Grid>
+</ContentView>

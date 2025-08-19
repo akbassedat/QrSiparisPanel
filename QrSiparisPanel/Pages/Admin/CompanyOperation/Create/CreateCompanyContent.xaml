@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Admin.CompanyOperation.CreateCompanyContent">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Şirket Adı -->
+            <Label Text="Şirket Adı" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="NameEntry"
+               MaxLength="100"
+               Placeholder="Şirket adını girin"
+               BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Telefon -->
+            <Label Text="Telefon Numarası" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="PhoneEntry"
+               Placeholder="Telefon numarası"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Adres -->
+            <Label Text="Adres" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Editor x:Name="AddressEditor"
+                Placeholder="Adres girin"
+                AutoSize="TextChanges"
+                BackgroundColor="Transparent"
+                Margin="0,4,0,4"/>
+            </Frame>
+
+            <!-- Logo -->
+            <Label Text="Logo Dosyası" StyleClass="formLabel"/>
+            <Frame CornerRadius="12" HasShadow="False" BackgroundColor="White" Padding="10">
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="Dosya Seç"
+                    Clicked="OnSelectLogoClicked"
+                    BackgroundColor="#007BFF"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Padding="10,6" />
+                    <Label x:Name="LogoFileNameLabel"
+                   VerticalOptions="Center"
+                   TextColor="Gray"
+                   FontAttributes="Italic"
+                   LineBreakMode="TailTruncation" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Kaydet Butonu -->
+            <Button Text="Şirketi Kaydet"
+            Clicked="OnSaveCompanyClicked"
+            BackgroundColor="#28A745"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="12"
+            Padding="14"
+            HeightRequest="50" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

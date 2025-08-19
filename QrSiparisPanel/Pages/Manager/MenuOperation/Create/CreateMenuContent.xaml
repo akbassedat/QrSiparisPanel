@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Manager.MenuOperation.Create.CreateMenuContent"
+             BackgroundColor="#F5F6FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <!-- Kategori -->
+            <Label Text="Kategori" FontSize="14" TextColor="#555"/>
+            <Frame CornerRadius="20"
+                   HasShadow="True"
+                   BackgroundColor="White"
+                   Padding="10,0">
+                <Picker x:Name="CategoryPicker"
+                        Title="Bir kategori seçiniz..."
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedIndexChanged="SelectCategory"
+                        FontSize="14"
+                        TextColor="#222"
+                        TitleColor="#999"
+                        BackgroundColor="Transparent"
+                        HeightRequest="45"/>
+            </Frame>
+            
+            <!-- Menü Adı -->
+            <Label Text="Menü Adı" FontSize="14" TextColor="#555"/>
+            <Frame CornerRadius="20"
+                   HasShadow="True"
+                   BackgroundColor="White"
+                   Padding="10,0">
+                <Entry x:Name="NameEntry"
+                       MaxLength="50"
+                       Placeholder="Menü adı giriniz..."
+                       PlaceholderColor="#999"
+                       BackgroundColor="Transparent"
+                       TextColor="#222"
+                       HeightRequest="45"/>
+            </Frame>
+
+            <!-- Fiyat -->
+            <Label Text="Fiyat" FontSize="14" TextColor="#555"/>
+            <Frame CornerRadius="20"
+                   HasShadow="True"
+                   BackgroundColor="White"
+                   Padding="10,0">
+                <Entry x:Name="PriceEntry"
+                       Keyboard="Numeric"
+                       MaxLength="50"
+                       Placeholder="Fiyat giriniz..."
+                       PlaceholderColor="#999"
+                       BackgroundColor="Transparent"
+                       TextColor="#222"
+                       HeightRequest="45"/>
+            </Frame>
+
+            <!-- Logo Dosyası -->
+            <Label Text="Logo Dosyası" FontSize="14" TextColor="#555"/>
+            <Frame CornerRadius="20"
+                   HasShadow="True"
+                   BackgroundColor="White"
+                   Padding="12">
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="📁 Dosya Seç"
+                            Clicked="OnSelectMenuImageClicked"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Padding="10,6">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#007BFF" Offset="0.0" />
+                                <GradientStop Color="#00C6FF" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                    <Label x:Name="MenuFileNameLabel"
+                           VerticalOptions="Center"
+                           TextColor="Gray"
+                           FontAttributes="Italic"
+                           LineBreakMode="TailTruncation" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Kaydet Butonu -->
+            <Button Text="💾 Menüyü Kaydet"
+                    Clicked="OnSaveMenuClicked"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#28A745" Offset="0.0" />
+                        <GradientStop Color="#00D97E" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

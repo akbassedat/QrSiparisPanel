@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.User.OrderPageContent"
+             xmlns:local="clr-namespace:QrSiparisPanel.Pages.User"
+             xmlns:converters="clr-namespace:QrSiparisPanel.Converters">
+
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <converters:IntGreaterThanZeroConverter x:Key="IntGreaterThanZeroConverter" />
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10">
+            <Label FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10"
+                   TextColor="#333" />
+
+            <CollectionView x:Name="TableCollectionView"
+                            ItemsSource="{Binding TableList}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="3" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="{Binding Background}"
+                               CornerRadius="20"
+                               Margin="8"
+                               Padding="0"
+                               HeightRequest="100"
+                               WidthRequest="100"
+                               HasShadow="True"
+                               BorderColor="#ddd"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type local:OrderPageContent}}, Path=BindingContext.OnTableTappedCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid>
+                                <!-- Masa İkonu ve Adı -->
+                                <VerticalStackLayout Spacing="4"
+                                                      HorizontalOptions="Center"
+                                                      VerticalOptions="Center">
+                                    <Image Source="table.png"
+                                           HeightRequest="36"
+                                           WidthRequest="36"
+                                           Aspect="AspectFit" />
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="Center"
+                                           TextColor="White" />
+                                </VerticalStackLayout>
+
+                                <!-- Sipariş Sayacı -->
+                                <Frame IsVisible="{Binding OrderCount, Converter={StaticResource IntGreaterThanZeroConverter}}"
+                                       BackgroundColor="White"
+                                       Padding="1"
+                                       HeightRequest="28"
+                                       WidthRequest="28"
+                                       CornerRadius="14"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Margin="4"
+                                       HasShadow="True">
+                                    <Frame BackgroundColor="#EF4444"
+                                           Padding="0"
+                                           HeightRequest="24"
+                                           WidthRequest="24"
+                                           CornerRadius="12"
+                                           HasShadow="False">
+                                        <Label Text="{Binding OrderCount}"
+                                               TextColor="White"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               HorizontalTextAlignment="Center"
+                                               VerticalTextAlignment="Center" />
+                                    </Frame>
+                                </Frame>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Manager.TableOperation.List.ListTableContent"
+             BackgroundColor="#F5F6FA"
+             Loaded="ContentLoadedTables">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Arama kutusu -->
+        <Frame Grid.Row="0"
+               Margin="15,20,15,5"
+               Padding="8"
+               CornerRadius="12"
+               BackgroundColor="White"
+               BorderColor="#EAEAEA">
+            <SearchBar x:Name="RoleSearchBar"
+                       Placeholder="Masa adına göre ara"
+                       TextChanged="OnSearchTextChanged"
+                       Keyboard="Text"
+                       FontSize="14"
+                       HeightRequest="40"
+                       TextColor="#333" />
+        </Frame>
+
+        <!-- Yeni Masa Butonu -->
+        <Button Grid.Row="1"
+                Text="+ Yeni Masa Ekle"
+                Clicked="OnAddTableClicked"
+                BackgroundColor="#007BFF"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                Margin="15,0,15,10"
+                HeightRequest="50" />
+
+        <!-- Masa Listesi -->
+        <CollectionView Grid.Row="2"
+                        x:Name="RoleListView"
+                        ItemsSource="{Binding FilteredTables}"
+                        SelectionMode="None"
+                        Margin="10,0"
+                        VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,6"
+                           Padding="12"
+                           CornerRadius="16"
+                           BackgroundColor="White"
+                           BorderColor="#E0E0E0">
+                        <!--<Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEditTableClicked" />
+                        </Frame.GestureRecognizers>-->
+                        <Grid ColumnSpacing="12" VerticalOptions="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- QR Kod resmi -->
+                            <Image Grid.Column="0"
+                                   Source="{Binding QrUrl}"
+                                   Aspect="AspectFit"
+                                   HeightRequest="40"
+                                   WidthRequest="40">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnQrTapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+
+                            <!-- Masa bilgileri -->
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Name}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#222" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <StackLayout Padding="20" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="Herhangi bir masa bulunamadı."
+                           FontSize="14"
+                           TextColor="#777" />
+                </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentView>

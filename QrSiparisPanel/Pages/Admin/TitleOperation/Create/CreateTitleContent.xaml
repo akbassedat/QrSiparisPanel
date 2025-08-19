@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QrSiparisPanel.Pages.Admin.RoleOperation.Create.CreateTitleContent">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Ünvan Adı -->
+            <Label Text="Ünvan Adı" StyleClass="formLabel"/>
+            <Frame StyleClass="formFrame">
+                <Entry x:Name="NameEntry"
+               MaxLength="100"
+               Placeholder="Ünvan adını girin"
+               BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Kaydet Butonu -->
+            <Button Text="Ünvan Kaydet"
+            Clicked="OnSaveTitleClicked"
+            BackgroundColor="#28A745"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="12"
+            Padding="14"
+            HeightRequest="50" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
+
