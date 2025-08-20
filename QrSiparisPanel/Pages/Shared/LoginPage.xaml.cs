@@ -57,28 +57,37 @@ namespace QrSiparisPanel.Pages
 
                     if (user != null)
                     {
-                        // Kullanýcýyý oturuma kaydet
-                        var session = UserSession.Instance;
-                        session.UserId = user.Id;
-                        session.UserName = user.UserName;
-                        session.RoleName = user.RoleName;
-                        session.RoleId = user.RoleId;
-                        session.CompanyId = user.CompanyId;
-                        session.ProfilImg = user.ProfileImage;
-                        session.Name = user.Name;
-                        session.SurName = user.SurName;
-                        session.PhoneNumber = user.PhoneNumber;
-                        session.EmailAddress = user.EmailAddress;
-                        session.Password = user.Password;
-                        session.TitleId = user.TitleId;
+                        //Abonelik kontrolü.
+                        if (((DateTime.Now - user.CompanyCreateDate).Days >= 7) && user.IsSubscribe == "N")
+                        {
+                            DisplayAlert("Uyarý", "Deneme süreniz dolmuþtur. Lütfen coremindsapps@gmail.com mail adresine abonelik talebinizi iletiniz.", "Tamam");
+                            return;
+                        }
+                        else
+                        {
+                            // Kullanýcýyý oturuma kaydet
+                            var session = UserSession.Instance;
+                            session.UserId = user.Id;
+                            session.UserName = user.UserName;
+                            session.RoleName = user.RoleName;
+                            session.RoleId = user.RoleId;
+                            session.CompanyId = user.CompanyId;
+                            session.ProfilImg = user.ProfileImage;
+                            session.Name = user.Name;
+                            session.SurName = user.SurName;
+                            session.PhoneNumber = user.PhoneNumber;
+                            session.EmailAddress = user.EmailAddress;
+                            session.Password = user.Password;
+                            session.TitleId = user.TitleId;
 
-                        messageLabel.TextColor = Colors.Green;
+                            messageLabel.TextColor = Colors.Green;
 
-                        await Navigation.PushAsync(new ManagementPage());
-                        // veya eski sayfalarý temizleyip tek sayfa açmak:
-                        Application.Current.MainPage = new NavigationPage(new ManagementPage());
+                            await Navigation.PushAsync(new ManagementPage());
+                            // veya eski sayfalarý temizleyip tek sayfa açmak:
+                            Application.Current.MainPage = new NavigationPage(new ManagementPage());
 
-                        await Navigation.PushAsync(new ManagementPage());
+                            await Navigation.PushAsync(new ManagementPage());
+                        }
                     }
                     else
                     {

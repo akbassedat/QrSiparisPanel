@@ -15,7 +15,6 @@ namespace QrSiparisPanel.Pages.Shared
         {
             BaseAddress = new Uri("http://78.169.155.206:5256/")
         };
-
         public SignUpPage()
         {
             InitializeComponent();
@@ -56,11 +55,38 @@ namespace QrSiparisPanel.Pages.Shared
                 await DisplayAlert("Hata", $"Dosya seçilirken hata oluþtu: {ex.Message}", "Tamam");
             }
         }
+
+        private BaseContentPage? GetParentPage()
+        {
+            Element? parent = this;
+
+            while (parent != null && parent is not BaseContentPage)
+            {
+                parent = parent.Parent;
+            }
+
+            return parent as BaseContentPage;
+        }
         private async void OnSaveClicked(object sender, EventArgs e)
         {
+            var basePage = GetParentPage();
+            basePage?.ShowLoading();
+
             var isValid = ValidateForm();
             if (!isValid)
                 return;
+
+            var result = await _httpClient.GetFromJsonAsync<List<CompanyEntity>>("api/companies");
+            foreach (CompanyEntity _company in result)
+            {
+                if (_company.Name == companyNameEntry.Text)
+                {
+                    basePage?.HideLoading();
+                    await basePage?.DisplayAlert("Hata", "Benzer isimde iþletme vardýr.", "Tamam");
+                    return;
+                }
+
+            }
 
             var user = new UserEntity
             {
@@ -81,18 +107,21 @@ namespace QrSiparisPanel.Pages.Shared
 
                 if (response.IsSuccessStatusCode)
                 {
+                    basePage?.HideLoading();
                     DisplayAlert("Baþarýlý", "Kullanýcý baþarýyla oluþturuldu.", "Tamam");
                     ClearForm();
                     await Navigation.PopAsync();
                 }
                 else
                 {
+                    basePage?.HideLoading();
                     var error = await response.Content.ReadAsStringAsync();
                     await DisplayAlert("Hata", $"Kullanýcý eklenemedi: {error}", "Tamam");
                 }
             }
             catch (Exception ex)
             {
+                basePage?.HideLoading();
                 await DisplayAlert("Hata", $"Bir hata oluþtu: {ex.Message}", "Tamam");
             }
         }
@@ -108,7 +137,6 @@ namespace QrSiparisPanel.Pages.Shared
             GenderPicker.SelectedItem = null;
             ProfileFileNameLabel.Text = null;
         }
-
         public bool ValidateForm()
         {
             bool isValid = true;
